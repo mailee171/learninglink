@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>러닝링크 · 학생 화면</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="15" cy="20" r="10" fill="none" stroke="#2C4A7C" stroke-width="4.5"/>
+          <circle cx="25" cy="20" r="10" fill="none" stroke="#6B8F5E" stroke-width="4.5"/>
+        </svg>
+        러닝링크
+      </a>
+      <span class="live-badge" id="liveBadge">학생 화면</span>
+    </div>
+  </header>
+
+  <main class="app-main container">
+
+    <section id="setupView" data-view hidden>
+      <div class="card notice narrow">
+        <h2>아직 준비 중이에요</h2>
+        <p>선생님이 서비스 연결을 마치면 입장할 수 있어요.</p>
+      </div>
+    </section>
+
+    <!-- 입장 -->
+    <section id="joinView" data-view hidden>
+      <form class="card narrow" id="joinForm">
+        <p class="hand">👋 안녕, 친구!</p>
+        <h2>수업방 입장</h2>
+        <label class="field">입장 코드
+          <input id="codeInput" maxlength="7" placeholder="예: LK-4821" autocomplete="off" required>
+        </label>
+        <label class="field">이름
+          <input id="nameInput" maxlength="20" placeholder="선생님이 알아볼 수 있는 이름" required>
+        </label>
+        <button class="btn btn-green btn-block" type="submit">입장하기</button>
+        <p class="muted" style="margin-top:12px">회원가입은 필요 없어요. 질문은 이름 없이 익명으로 올라가요.</p>
+      </form>
+    </section>
+
+    <!-- 수업 중 -->
+    <section id="classView" data-view hidden>
+      <div class="stu-head">
+        <p class="hand" id="helloText"></p>
+        <h1 id="classTitle"></h1>
+        <p class="muted" id="classMeta"></p>
+      </div>
+
+      <div class="stu-stack">
+        <div class="card" id="quizCard" hidden>
+          <span class="quiz-status">선생님 질문</span>
+          <p class="quiz-prompt" id="quizPrompt"></p>
+          <div class="answer-grid" id="answerGrid"></div>
+          <p class="muted" id="quizNote" style="margin-top:10px"></p>
+        </div>
+
+        <div class="card">
+          <h2>지금 내 상태는? <small>누르면 선생님 화면에 바로 보여요</small></h2>
+          <div class="react-grid" id="reactGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2>익명 질문 <small>이름은 아무에게도 보이지 않아요</small></h2>
+          <form class="ask-form" id="askForm">
+            <label class="field">
+              <textarea id="askInput" maxlength="200" placeholder="궁금한 것을 편하게 적어 보세요." required></textarea>
+            </label>
+            <button class="btn btn-navy btn-sm" type="submit">질문 보내기</button>
+          </form>
+          <p class="muted" style="margin:16px 0 8px">같은 게 궁금하면 🙋를 눌러 공감해 주세요.</p>
+          <ul class="q-list" id="questionList"></ul>
+        </div>
+
+        <button class="btn btn-line btn-sm" id="leaveBtn" style="align-self:center">다른 수업방으로 가기</button>
+      </div>
+    </section>
+
+    <!-- 끝난 수업 -->
+    <section id="endedView" data-view hidden>
+      <div class="card narrow" style="text-align:center">
+        <p class="hand">오늘의 작은 반응, 내일의 큰 이해 ♡</p>
+        <h2>수업이 끝났어요</h2>
+        <p>참여해 줘서 고마워요!</p>
+        <button class="btn btn-green" id="endedLeave">다른 수업방 입장하기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

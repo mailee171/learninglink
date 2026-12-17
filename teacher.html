@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>러닝링크 · 강사 화면</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="15" cy="20" r="10" fill="none" stroke="#2C4A7C" stroke-width="4.5"/>
+          <circle cx="25" cy="20" r="10" fill="none" stroke="#6B8F5E" stroke-width="4.5"/>
+        </svg>
+        러닝링크
+      </a>
+      <span class="live-badge" id="liveBadge">강사 화면</span>
+    </div>
+  </header>
+
+  <main class="app-main container">
+
+    <!-- 연결 정보가 없을 때 -->
+    <section id="setupView" data-view hidden>
+      <div class="card notice narrow">
+        <h2>Supabase 연결이 필요해요</h2>
+        <p>실제 수업방을 쓰려면 한 번만 설정하면 됩니다.</p>
+        <ol>
+          <li>Supabase에서 새 프로젝트를 만듭니다.</li>
+          <li>SQL Editor에 <code>supabase/schema.sql</code> 내용을 붙여 넣고 실행합니다.</li>
+          <li><code>config.js</code>에 Project URL과 anon 키를 넣습니다.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 수업방 만들기 -->
+    <section id="createView" data-view hidden>
+      <form class="card narrow" id="createForm">
+        <p class="hand">오늘도 반가운 수업 ♡</p>
+        <h2>수업방 만들기</h2>
+        <label class="field">수업 이름
+          <input id="titleInput" maxlength="60" placeholder="예: 파이썬 기초 3강" required>
+        </label>
+        <button class="btn btn-navy btn-block" type="submit">수업방 만들고 입장 코드 받기</button>
+        <p class="muted" style="margin-top:12px">학생은 회원가입 없이 입장 코드와 이름만으로 들어옵니다.</p>
+      </form>
+    </section>
+
+    <!-- 강사 대시보드 -->
+    <section id="dashView" data-view hidden>
+      <div class="room-head">
+        <div>
+          <h1 id="roomTitle"></h1>
+          <p class="meta" id="roomMeta"></p>
+        </div>
+        <div class="code-pill" id="roomCodeBig" title="학생에게 알려 줄 입장 코드"></div>
+        <div class="head-actions">
+          <button class="btn btn-line btn-sm" id="copyLink">학생 링크 복사</button>
+          <button class="btn btn-line btn-sm" id="downloadReport">참여 기록 내려받기</button>
+          <button class="btn btn-danger btn-sm" id="endRoom">수업 끝내기</button>
+          <button class="btn btn-line btn-sm" id="newRoom" hidden>새 수업방 만들기</button>
+        </div>
+      </div>
+
+      <div class="dash">
+        <div class="card">
+          <h2>지금 반응 <small>최근 3분</small></h2>
+          <div class="bars" id="reactionBars"></div>
+          <p class="muted" id="reactionTotal" style="margin-top:12px"></p>
+        </div>
+
+        <div class="card">
+          <h2>퀴즈 · 이해도 체크</h2>
+          <div id="quizResult"></div>
+          <form class="quiz-form" id="quizForm">
+            <div class="row">
+              <label class="field" style="flex:1;min-width:150px">종류
+                <select id="quizKind">
+                  <option value="scale">이해도 체크</option>
+                  <option value="ox">O / X</option>
+                  <option value="choice">객관식</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">질문
+              <input id="quizPrompt" maxlength="120" placeholder="예: 지금까지 내용 이해됐나요?" required>
+            </label>
+            <label class="field" id="optionsField" hidden>보기 (쉼표로 구분, 2~6개)
+              <input id="quizOptions" placeholder="예: for, while, if, def">
+            </label>
+            <div class="row">
+              <button class="btn btn-navy btn-sm" type="submit">퀴즈 보내기</button>
+              <button class="btn btn-line btn-sm" type="button" id="closeQuiz" hidden>응답 마감</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card wide">
+          <h2>익명 질문 <small>공감 많은 순</small></h2>
+          <ul class="q-list" id="questionList"></ul>
+        </div>
+
+        <div class="card wide">
+          <h2>참여 학생 <small id="studentCount"></small></h2>
+          <div class="chips" id="studentChips"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>
