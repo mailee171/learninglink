@@ -40,8 +40,14 @@
 .room-head .btn-line { border-color: #fff; color: #fff; }
 .room-head .btn-line:hover { background: #fff; color: var(--navy); }
 
-.dash { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.dash .wide { grid-column: 1 / -1; }
+.board {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start;
+  grid-template-areas: "react quiz" "people quiz" "questions questions";
+}
+.area-react { grid-area: react; }
+.area-quiz { grid-area: quiz; }
+.area-people { grid-area: people; }
+.area-questions { grid-area: questions; }
 
 /* 막대 그래프 */
 .bars { display: flex; flex-direction: column; gap: 10px; }
@@ -101,7 +107,7 @@
 .ask-form textarea { width: 100%; resize: vertical; min-height: 70px; }
 
 @media (max-width: 820px) {
-  .dash { grid-template-columns: 1fr; }
+  .board { grid-template-columns: 1fr; grid-template-areas: "react" "quiz" "questions" "people"; }
   .bar-row { grid-template-columns: 96px 1fr 52px; font-size: 14px; }
   .code-pill { font-size: 26px; }
 }
